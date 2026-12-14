@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zambrano Service – Panel</title>
+<meta name="claude:search" content="App de taller para un mecánico de motos a domicilio: registra servicios, guarda el historial de cada moto y genera un carnet digital con código QR. Incluye agenda de citas por sector, recordatorios de cambio de aceite por WhatsApp, caja de ingresos y gastos, y un generador de estados antes/después. Estilo negro y rojo, tipo app móvil con barra inferior.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f0,#0b0b0b);--card:light-dark(#fff,#181818);--ink:light-dark(#121212,#f1f1f1);--mut:light-dark(#62625e,#a3a3a3);--line:light-dark(#e2e2de,#2a2a2a);--red:#e11d2a;--redt:light-dark(#fde8e9,#3a1216);--ok:light-dark(#0f7a3e,#4ade80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:.01em}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#0b0b0b;color:#fff;border-bottom:4px solid var(--red)}
+.hd{max-width:960px;margin:auto;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.hd svg{width:46px;height:46px;flex:none}
+.hd h1{font-size:24px}.hd h1 b{display:block;color:var(--red);font-size:15px;letter-spacing:.06em}
+.hd .hn{margin-left:auto;text-align:right;font-size:13px;color:#bbb}@media(max-width:480px){.hd .hn{display:none}}
+main{max-width:960px;margin:auto;padding:16px}
+.demo{background:var(--redt);border:1px solid var(--red);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px;display:none;gap:10px;align-items:center;flex-wrap:wrap}
+.demo.on{display:flex}
+.demo button{margin-left:auto;background:var(--red);color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:600;min-height:40px}
+</style>
+<header><div class="hd">
+<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#141414" stroke="#e11d2a" stroke-width="3"/><path d="M14 34 34 14M14 14l20 20" stroke="#ddd" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="24" r="5" fill="#e11d2a"/></svg>
+<h1>ZAMBRANO SERVICE<b>MOTORCYCLE</b></h1>
+<div class="hn">Panel del equipo<br><a href="../index.html" style="color:#fff">Ver sitio web →</a></div>
+</div></header>
+<main>
+<div class="demo" id="demo"><span>Estás viendo <b>datos de ejemplo</b>. Al registrar tu primer servicio real, desaparecen.</span><button id="clearDemo">Empezar con mis datos</button></div>
+<div id="view"></div>
+</main>
+
+<style>
+nav{position:fixed;inset:auto 0 0 0;background:#0b0b0b;border-top:1px solid #222;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+nav a{color:#aaa;text-decoration:none;text-align:center;font-size:12px;font-weight:600;padding:8px 2px 10px;min-height:60px;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
+nav a.on{color:#fff;box-shadow:inset 0 3px 0 var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.sec{display:flex;align-items:baseline;gap:10px;margin:22px 0 10px}.sec h2{font-size:22px}.sec span{color:var(--mut);font-size:14px}
+.big{width:100%;background:var(--red);color:#fff;border:0;border-radius:14px;padding:18px;font-family:Oswald,sans-serif;font-size:22px;letter-spacing:.03em;min-height:64px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-family:Oswald,sans-serif;font-size:34px;line-height:1.1}.kpi span{font-size:13px;color:var(--mut)}
+.kpi.r b{color:var(--red)}
+.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.row:first-child{border-top:0}
+.row .t{flex:1}.row .t b{display:block}.row .t small{color:var(--mut);font-size:14px}
+.pl{font-family:Oswald,sans-serif;font-size:20px;background:#0b0b0b;color:#fff;border-radius:6px;padding:2px 8px;border-left:4px solid var(--red);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;text-decoration:none;color:var(--ink)}
+.btn.r{background:var(--red);border-color:var(--red);color:#fff}
+.btn.w{background:#128c4a;border-color:#128c4a;color:#fff}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--line);color:var(--ink)}
+.tag.r{background:var(--red);color:#fff}.tag.o{background:var(--redt);color:var(--red)}
+.empty{color:var(--mut);font-size:15px;padding:8px 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+<nav id="nav">
+<a href="#hoy" data-v="hoy"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg>Hoy</a>
+<a href="#motos" data-v="motos"><svg viewBox="0 0 24 24"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M13 9l-1-3h3"/></svg>Motos</a>
+<a href="#agenda" data-v="agenda"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</a>
+<a href="#caja" data-v="caja"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/></svg>Caja</a>
+<a href="#marketing" data-v="marketing"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6L7 10zM18 9a4 4 0 010 6"/></svg>Marketing</a>
+</nav>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sh{background:var(--bg);width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px 28px}
+.sh .top{display:flex;align-items:center;gap:10px;margin-bottom:12px}.sh .top h2{font-size:24px;flex:1}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;line-height:1}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;min-height:46px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px}
+textarea{min-height:70px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:600}
+.chips input{width:auto;min-height:0}
+.chips label:has(input:checked){background:var(--red);border-color:var(--red);color:#fff}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:10px;z-index:60;display:none;font-weight:600}
+.toast.on{display:block}
+/* carnet */
+.cn{background:#0b0b0b;color:#fff;border-radius:16px;overflow:hidden;border:1px solid #222}
+.cn .a{padding:16px;display:flex;gap:14px;align-items:flex-start}
+.cn .a .pl{font-size:30px}
+.cn .a small{color:#bbb;display:block}
+.cn .qr{margin-left:auto;background:#fff;padding:6px;border-radius:8px;flex:none}
+.cn .qr canvas,.cn .qr img{display:block;width:96px!important;height:96px!important}
+.cn .nx{background:var(--red);padding:12px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cn .nx b{font-family:Oswald,sans-serif;font-size:20px}
+.cn .st{padding:14px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dot{width:30px;height:30px;border-radius:50%;border:2px solid #555;display:grid;place-items:center;font-size:14px}
+.dot.f{background:var(--red);border-color:var(--red)}
+.hist .row{border-color:var(--line)}
+</style>
+<div class="ov" id="ov"><div class="sh" id="sh"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const HN='0993702074';
+const COLS=['motos','servicios','citas','gastos'];
+const TIPOS=['Mantenimiento general','ABC','Cambio de aceite','Kit de arrastre','Limpieza de carburador','Otro'];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>ds(new Date());
+const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const diff=(a,b)=>Math.round((pd(a)-pd(b))/864e5);
+const fmtD=s=>s?pd(s).toLocaleDateString('es-EC',{weekday:'short',day:'numeric',month:'short'}):'';
+const money=n=>'$'+(Number(n)||0).toFixed(2);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const tel=t=>{let d=String(t||'').replace(/\D/g,'');if(d.startsWith('0'))d='593'+d.slice(1);return d};
+const wa=(t,msg)=>`https://wa.me/${tel(t)}?text=${encodeURIComponent(msg)}`;
+
+/* ---------- datos ---------- */
+let db=null,dl=null,touched=false;
+const S={motos:[],servicios:[],citas:[],gastos:[]};
+let cfg={cada:5,premio:'un ABC con 20% de descuento'};
+
+function mkDemo(){
+  const t=today();
+  const motos=[
+    {id:'d1',placa:'GS-482B',modelo:'Suzuki GN 125',cliente:'Pedro Alvarado',tel:'0991234567',sector:'Durán centro'},
+    {id:'d2',placa:'HB-119C',modelo:'Honda CB 190R',cliente:'María Cedeño',tel:'0987654321',sector:'El Recreo'},
+    {id:'d3',placa:'IT-730A',modelo:'Yamaha FZ 2.0',cliente:'Jorge Macías',tel:'0961122334',sector:'El Recreo'},
+    {id:'d4',placa:'KP-205D',modelo:'Bajaj Pulsar 180',cliente:'Luis Pincay',tel:'0975566778',sector:'Abel Gilbert'},
+    {id:'d5',placa:'GT-918E',modelo:'Shineray XY 200',cliente:'Andrés Vera',tel:'0954433221',sector:'Durán centro'}];
+  const sv=(id,m,dd,km,tipos,cobro,rep)=>({id,motoId:m,fecha:addD(t,-dd),km,tipos,detalle:'',repuestos:'',costoRep:rep,cobro,proxKm:km+2000,proxFecha:addD(t,-dd+60)});
+  const servicios=[sv('s1','d1',58,15200,['Cambio de aceite'],12,6),sv('s2','d1',118,13150,['ABC','Cambio de aceite'],35,14),sv('s8','d1',178,11000,['Cambio de aceite'],12,6),
+    sv('s3','d2',20,8400,['Kit de arrastre'],45,28),sv('s4','d2',85,7900,['Cambio de aceite'],12,6),
+    sv('s5','d3',64,22050,['Mantenimiento general'],40,15),sv('s7','d3',130,20000,['Cambio de aceite'],12,6),
+    sv('s6','d4',3,5100,['Limpieza de carburador','Cambio de aceite'],30,8),sv('s10','d4',9,4900,['ABC'],25,10),
+    sv('s9','d5',112,30500,['Cambio de aceite'],12,6)];
+  const citas=[
+    {id:'c1',motoId:'d1',cliente:'Pedro Alvarado',tel:'0991234567',sector:'Durán centro',fecha:t,hora:'09:00',tipo:'Cambio de aceite',hecho:false},
+    {id:'c2',motoId:'',cliente:'Kevin Ruiz',tel:'0998877665',sector:'El Recreo',fecha:t,hora:'11:30',tipo:'Limpieza de carburador',hecho:false},
+    {id:'c3',motoId:'d3',cliente:'Jorge Macías',tel:'0961122334',sector:'El Recreo',fecha:addD(t,1),hora:'10:00',tipo:'Cambio de aceite',hecho:false}];
+  const gastos=[{id:'g1',fecha:addD(t,-2),concepto:'Gasolina de la semana',monto:15},{id:'g2',fecha:addD(t,-6),concepto:'Herramienta: extractor de cadena',monto:18}];
+  return {motos,servicios,citas,gastos};
+}
+const DEMO=mkDemo();
+const hasReal=()=>COLS.some(c=>S[c].length);
+const isDemo=()=>!touched&&!hasReal();
+const V=()=>isDemo()?DEMO:S;
+
+function persistLocal(){if(db)return;try{localStorage.setItem('zs-data',JSON.stringify({S,cfg,touched}))}catch(e){}}
+try{const o=JSON.parse(localStorage.getItem('zs-data')||'null');if(o){COLS.forEach(c=>S[c]=o.S?.[c]||[]);if(o.cfg)cfg=o.cfg;touched=!!o.touched}}catch(e){}
+
+function save(col,obj){
+  touched=true;if(!obj.id)obj.id=uid();
+  const i=S[col].findIndex(x=>x.id===obj.id);if(i>=0)S[col][i]=obj;else S[col].push(obj);
+  if(db){const o={...obj};delete o.id;db.doc(col+'/'+obj.id).set(o).catch(()=>toast('No se pudo guardar. Revisa tu conexión.'))}
+  persistLocal();render();return obj;
+}
+function del(col,id){
+  S[col]=S[col].filter(x=>x.id!==id);
+  if(db)db.doc(col+'/'+id).delete().catch(()=>toast('No se pudo borrar'));
+  persistLocal();render();
+}
+function saveCfg(){if(db)db.doc('config/main').set(cfg).catch(()=>{});persistLocal()}
+
+/* ---------- utilidades de vista ---------- */
+const motoBy=id=>V().motos.find(m=>m.id===id);
+const servDe=id=>V().servicios.filter(s=>s.motoId===id).sort((a,b)=>b.fecha.localeCompare(a.fecha));
+const ultimo=id=>servDe(id)[0];
+function estadoProx(m){
+  const u=ultimo(m.id);if(!u||!u.proxFecha)return null;
+  const d=diff(u.proxFecha,today());
+  return {u,d,txt:d<0?`Vencido hace ${-d} d`:d===0?'Toca hoy':`En ${d} días`,cls:d<=0?'r':d<=7?'o':''};
+}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+function open(html){$('#sh').innerHTML=html;$('#ov').classList.add('on');$('#sh').scrollTop=0}
+function close(){$('#ov').classList.remove('on')}
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov'||e.target.closest('.x'))close()});
+const top=t=>`<div class="top"><h2>${t}</h2><button class="x" aria-label="Cerrar">×</button></div>`;
+
+const msgRecord=(m,e)=>`Hola ${m.cliente.split(' ')[0]}, le saluda Hernán de Zambrano Service 🏍️. A su ${m.modelo} (${m.placa}) ${e.d<0?'ya le tocaba':'le toca pronto'} el cambio de aceite (a los ${e.u.proxKm} km aprox.). Voy a domicilio. ¿Le agendo esta semana?`;
+const msgResumen=(m,s)=>`✅ Servicio realizado – Zambrano Service\nMoto: ${m.modelo} (${m.placa})\nFecha: ${fmtD(s.fecha)} · ${s.km} km\nTrabajo: ${s.tipos.join(', ')}${s.detalle?'\nDetalle: '+s.detalle:''}\nTotal: ${money(s.cobro)}\n\nPróximo cambio de aceite: ${s.proxKm} km o el ${fmtD(s.proxFecha)}. Yo le recuerdo 😉\nGracias por su confianza. Hernán – ${HN}`;
+
+/* ---------- vistas ---------- */
+const views={
+hoy(){
+  const v=V(),t=today(),mes=t.slice(0,7);
+  const citas=v.citas.filter(c=>c.fecha===t&&!c.hecho).sort((a,b)=>a.hora.localeCompare(b.hora));
+  const recs=v.motos.map(m=>({m,e:estadoProx(m)})).filter(x=>x.e&&x.e.d<=7&&x.e.d>=-45).sort((a,b)=>a.e.d-b.e.d);
+  const sm=v.servicios.filter(s=>s.fecha.startsWith(mes));
+  const gan=sm.reduce((a,s)=>a+(+s.cobro||0)-(+s.costoRep||0),0)-v.gastos.filter(g=>g.fecha.startsWith(mes)).reduce((a,g)=>a+(+g.monto||0),0);
+  return `<button class="big" data-act="nuevo">+ REGISTRAR SERVICIO</button>
+  <div class="kpis"><div class="kpi"><b>${citas.length}</b><span>citas hoy</span></div><div class="kpi r"><b>${recs.length}</b><span>clientes por recordar</span></div><div class="kpi"><b>${money(gan)}</b><span>ganancia del mes</span></div></div>
+  <div class="sec"><h2>Citas de hoy</h2><span>${fmtD(t)}</span></div>
+  <div class="card">${citas.length?citas.map(rowCita).join(''):'<div class="empty">Sin citas para hoy. Los recordatorios de abajo son tu oportunidad.</div>'}</div>
+  <div class="sec"><h2>Recordar cambio de aceite</h2><span>un toque y sale el WhatsApp</span></div>
+  <div class="card">${recs.length?recs.map(({m,e})=>`<div class="row"><span class="pl">${esc(m.placa)}</span><div class="t"><b>${esc(m.cliente)}</b><small>${esc(m.modelo)} · <span class="tag ${e.cls}">${e.txt}</span></small></div><a class="btn w" target="_blank" rel="noopener" href="${esc(wa(m.tel,msgRecord(m,e)))}">WhatsApp</a></div>`).join(''):'<div class="empty">Nadie pendiente esta semana.</div>'}</div>`;
+},
+motos(){
+  const q=(views.q||'').toLowerCase();
+  const list=V().motos.filter(m=>(m.placa+m.cliente+m.modelo).toLowerCase().includes(q)).sort((a,b)=>(ultimo(b.id)?.fecha||'').localeCompare(ultimo(a.id)?.fecha||''));
+  return `<div class="acts" style="margin-bottom:12px"><input id="q" placeholder="Buscar placa, cliente o modelo" value="${esc(views.q||'')}" style="flex:1"><button class="btn r" data-act="nuevo">+ Servicio</button></div>
+  <div class="card">${list.length?list.map(m=>{const e=estadoProx(m),n=servDe(m.id).length;return `<div class="row" data-carnet="${esc(m.id)}" style="cursor:pointer"><span class="pl">${esc(m.placa)}</span><div class="t"><b>${esc(m.cliente)}</b><small>${esc(m.modelo)} · ${n} servicio${n===1?'':'s'}${e?` · <span class="tag ${e.cls}">${e.txt}</span>`:''}</small></div><span class="btn">Carnet</span></div>`}).join(''):'<div class="empty">No hay motos todavía. Se agregan solas al registrar un servicio.</div>'}</div>`;
+},
+agenda(){
+  const t=today(),v=V();
+  const prox=v.citas.filter(c=>!c.hecho&&c.fecha>=t).sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora));
+  const dias=[...new Set(prox.map(c=>c.fecha))];
+  return `<button class="big" data-act="cita">+ NUEVA CITA</button>
+  ${dias.length?dias.map(d=>{const cs=prox.filter(c=>c.fecha===d);const sec=[...new Set(cs.map(c=>c.sector||'Sin sector'))];
+    return `<div class="sec"><h2>${d===t?'Hoy':d===addD(t,1)?'Mañana':fmtD(d)}</h2><span>${cs.length} cita${cs.length>1?'s':''} · ${sec.length} sector${sec.length>1?'es':''}</span></div>
+    ${sec.map(s=>`<div class="card"><div style="font-weight:700;color:var(--red);margin-bottom:4px">📍 ${esc(s)}</div>${cs.filter(c=>(c.sector||'Sin sector')===s).map(rowCita).join('')}</div>`).join('')}`}).join('')
+  :'<div class="card" style="margin-top:14px"><div class="empty">No hay citas próximas.</div></div>'}
+  <p style="color:var(--mut);font-size:14px">Las citas de un mismo día se agrupan por sector para armar la ruta y no ir y venir.</p>`;
+},
+caja(){
+  const v=V(),mes=views.mes||today().slice(0,7);
+  const sm=v.servicios.filter(s=>s.fecha.startsWith(mes)),gm=v.gastos.filter(g=>g.fecha.startsWith(mes));
+  const ing=sm.reduce((a,s)=>a+(+s.cobro||0),0),rep=sm.reduce((a,s)=>a+(+s.costoRep||0),0),gas=gm.reduce((a,g)=>a+(+g.monto||0),0);
+  const cnt=TIPOS.map(t=>({t,n:sm.filter(s=>s.tipos.includes(t)).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
+  const mx=Math.max(1,...cnt.map(x=>x.n));
+  return `<label for="mes">Mes</label><input type="month" id="mes" value="${esc(mes)}" style="max-width:220px">
+  <div class="kpis"><div class="kpi"><b>${money(ing)}</b><span>cobrado (${sm.length} servicios)</span></div><div class="kpi"><b>${money(rep)}</b><span>repuestos</span></div><div class="kpi"><b>${money(gas)}</b><span>otros gastos</span></div><div class="kpi r"><b>${money(ing-rep-gas)}</b><span>ganancia</span></div></div>
+  <div class="sec"><h2>Lo que más te piden</h2></div>
+  <div class="card">${cnt.length?cnt.map(x=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600"><span>${esc(x.t)}</span><span>${x.n}</span></div><div style="height:12px;background:var(--line);border-radius:6px"><div style="height:100%;width:${x.n/mx*100}%;background:var(--red);border-radius:6px"></div></div></div>`).join(''):'<div class="empty">Sin servicios este mes.</div>'}</div>
+  <div class="sec"><h2>Gastos</h2><span>gasolina, herramientas, etc.</span></div>
+  <div class="card"><form id="fg" class="acts" style="align-items:flex-end"><div style="flex:2 1 180px"><label for="gc">Concepto</label><input id="gc" required placeholder="Gasolina"></div><div style="flex:1 1 100px"><label for="gm">Monto $</label><input id="gm" type="number" step="0.01" min="0" required></div><button class="btn r">Agregar</button></form>
+  ${gm.sort((a,b)=>b.fecha.localeCompare(a.fecha)).map(g=>`<div class="row"><div class="t"><b>${esc(g.concepto)}</b><small>${fmtD(g.fecha)}</small></div><b>${money(g.monto)}</b><button class="btn" data-delg="${esc(g.id)}" aria-label="Borrar gasto">×</button></div>`).join('')}</div>
+  <div class="sec"><h2>Cobros del mes</h2></div>
+  <div class="card">${sm.sort((a,b)=>b.fecha.localeCompare(a.fecha)).map(s=>{const m=motoBy(s.motoId);return `<div class="row"><div class="t"><b>${esc(m?.cliente||'—')} · ${esc(m?.placa||'')}</b><small>${fmtD(s.fecha)} · ${esc(s.tipos.join(', '))}</small></div><b>${money(s.cobro)}</b></div>`}).join('')||'<div class="empty">Nada aún.</div>'}</div>`;
+},
+marketing(){
+  const v=V(),t=today();
+  const dorm=v.motos.map(m=>({m,u:ultimo(m.id)})).filter(x=>x.u&&diff(t,x.u.fecha)>90);
+  const msgs=[
+    ['Promo de la semana',`🏍️ ZAMBRANO SERVICE – Esta semana: cambio de aceite a domicilio + revisión de frenos y cadena GRATIS. No pierdas tiempo en el taller, yo voy a tu casa. Agenda: ${HN}`],
+    ['Pedir referidos',`¡Gracias por confiar en Zambrano Service! 🙌 Si me recomiendas con un amigo motorizado y agenda su servicio, tu próximo cambio de aceite tiene 20% de descuento. Pásale mi número: ${HN}`],
+    ['Después del servicio',`Hola, ¿qué tal se siente la moto después del servicio? Si quedó contento, me ayudaría mucho una recomendación o que comparta mi número ${HN}. ¡Gracias!`]];
+  views._msgs=msgs;
+  return `<div class="sec" style="margin-top:4px"><h2>Estado de WhatsApp: antes / después</h2></div>
+  <div class="card"><p style="margin:0 0 6px;color:var(--mut);font-size:15px">Sube dos fotos del trabajo y sale una imagen con tu marca lista para estados o Instagram.</p>
+  <div class="g2"><div><label for="fa">Foto ANTES</label><input type="file" id="fa" accept="image/*"></div><div><label for="fb">Foto DESPUÉS</label><input type="file" id="fb" accept="image/*"></div></div>
+  <label for="ft">Trabajo realizado</label><select id="ft">${TIPOS.slice(0,5).map(x=>`<option>${x}</option>`).join('')}</select>
+  <div style="margin-top:12px"><button class="btn r" id="mkEstado">Crear imagen</button></div></div>
+
+  <div class="sec"><h2>Clientes dormidos</h2><span>más de 90 días sin servicio</span></div>
+  <div class="card">${dorm.length?dorm.map(({m,u})=>`<div class="row"><span class="pl">${esc(m.placa)}</span><div class="t"><b>${esc(m.cliente)}</b><small>Último: ${fmtD(u.fecha)} (${diff(t,u.fecha)} días)</small></div><a class="btn w" target="_blank" rel="noopener" href="${esc(wa(m.tel,`Hola ${m.cliente.split(' ')[0]}, hace tiempo no le veo la ${m.modelo} 🏍️. ¿Cómo está funcionando? Esta semana tengo cupos a domicilio por su sector. – Hernán, Zambrano Service`))}">Reactivar</a></div>`).join(''):'<div class="empty">Todos tus clientes están activos.</div>'}</div>
+
+  <div class="sec"><h2>Tarjeta de fidelidad</h2><span>se muestra en el carnet de cada moto</span></div>
+  <div class="card"><div class="g2"><div><label for="fc">Premio cada (servicios)</label><input id="fc" type="number" min="2" max="20" value="${esc(cfg.cada)}"></div><div><label for="fp">Premio</label><input id="fp" value="${esc(cfg.premio)}"></div></div></div>
+
+  <div class="sec"><h2>Mensajes listos</h2></div>
+  ${msgs.map((m,i)=>`<div class="card"><b>${m[0]}</b><p style="margin:6px 0 10px;white-space:pre-line">${esc(m[1])}</p><button class="btn" data-copy="${i}">Copiar</button></div>`).join('')}`;
+}};
+
+function rowCita(c){
+  const m=c.motoId?motoBy(c.motoId):null;
+  return `<div class="row"><b style="font-family:Oswald,sans-serif;font-size:20px;width:58px">${esc(c.hora)}</b><div class="t"><b>${esc(c.cliente)}${m?` · ${esc(m.placa)}`:''}</b><small>${esc(c.tipo)} · ${esc(c.sector||'')}</small></div>
+  <div class="acts"><a class="btn w" target="_blank" rel="noopener" href="${esc(wa(c.tel,`Hola ${c.cliente.split(' ')[0]}, le confirmo su cita de ${c.tipo.toLowerCase()} el ${fmtD(c.fecha)} a las ${c.hora}. Voy a domicilio. – Hernán, Zambrano Service`))}">Confirmar</a><button class="btn r" data-hecho="${esc(c.id)}">Hecho</button></div></div>`;
+}
+
+/* ---------- formularios ---------- */
+function formServicio(pre={}){
+  const v=V(),t=today();
+  const opts=v.motos.slice().sort((a,b)=>a.placa.localeCompare(b.placa)).map(m=>`<option value="${esc(m.id)}" ${pre.motoId===m.id?'selected':''}>${esc(m.placa)} – ${esc(m.cliente)}</option>`).join('');
+  open(`${top('Registrar servicio')}<form id="fs">
+  <label for="sm">Moto</label><select id="sm"><option value="">＋ Moto nueva</option>${opts}</select>
+  <div id="nm"><div class="g2"><div><label for="np">Placa</label><input id="np" placeholder="GS-123A" style="text-transform:uppercase"></div><div><label for="nmo">Modelo</label><input id="nmo" placeholder="Suzuki GN 125"></div></div>
+  <div class="g2"><div><label for="nc">Cliente</label><input id="nc" value="${esc(pre.cliente||'')}"></div><div><label for="nt">WhatsApp</label><input id="nt" inputmode="tel" value="${esc(pre.tel||'')}" placeholder="09…"></div></div>
+  <label for="ns">Sector</label><input id="ns" value="${esc(pre.sector||'')}" placeholder="Durán centro"></div>
+  <div class="g2"><div><label for="sf">Fecha</label><input id="sf" type="date" value="${t}"></div><div><label for="sk">Kilometraje</label><input id="sk" type="number" inputmode="numeric" required></div></div>
+  <label>Trabajo realizado</label><div class="chips">${TIPOS.map(x=>`<label><input type="checkbox" name="tp" value="${x}" ${pre.tipo===x?'checked':''}>${x}</label>`).join('')}</div>
+  <label for="sd">Detalle / observaciones</label><textarea id="sd" placeholder="Ej.: pastillas al 30 %, recomendar cambio"></textarea>
+  <div class="g2"><div><label for="sr">Costo repuestos $</label><input id="sr" type="number" step="0.01" min="0" value="0"></div><div><label for="sc">Cobrado al cliente $</label><input id="sc" type="number" step="0.01" min="0" required></div></div>
+  <div class="g2"><div><label for="pk">Próximo cambio (km)</label><input id="pk" type="number"></div><div><label for="pf">Próximo cambio (fecha)</label><input id="pf" type="date" value="${addD(t,60)}"></div></div>
+  <div style="margin-top:18px"><button class="big">GUARDAR</button></div></form>`);
+  const sync=()=>{$('#nm').style.display=$('#sm').value?'none':'block'};sync();
+  $('#sm').onchange=sync;
+  $('#sk').oninput=()=>{const k=+$('#sk').value;if(k)$('#pk').value=k+2000};
+  $('#sf').onchange=()=>{$('#pf').value=addD($('#sf').value,60)};
+  $('#fs').onsubmit=e=>{e.preventDefault();
+    const tipos=[...document.querySelectorAll('[name=tp]:checked')].map(x=>x.value);
+    if(!tipos.length){toast('Marca al menos un trabajo');return}
+    const demoWas=isDemo();
+    let mid=$('#sm').value;
+    if(!mid){const placa=$('#np').value.trim().toUpperCase();if(!placa||!$('#nc').value.trim()){toast('Falta placa o cliente');return}
+      mid=save('motos',{placa,modelo:$('#nmo').value.trim()||'Moto',cliente:$('#nc').value.trim(),tel:$('#nt').value.trim(),sector:$('#ns').value.trim()}).id}
+    else if(demoWas||!S.motos.some(m=>m.id===mid)){const dm=DEMO.motos.find(m=>m.id===mid);if(dm)save('motos',{...dm})}
+    const s=save('servicios',{motoId:mid,fecha:$('#sf').value||today(),km:+$('#sk').value||0,tipos,detalle:$('#sd').value.trim(),repuestos:'',costoRep:+$('#sr').value||0,cobro:+$('#sc').value||0,proxKm:+$('#pk').value||0,proxFecha:$('#pf').value});
+    if(pre.citaId){const c=V().citas.find(x=>x.id===pre.citaId)||DEMO.citas.find(x=>x.id===pre.citaId);if(c)save('citas',{...c,hecho:true,motoId:mid})}
+    carnet(mid,s);
+  };
+}
+function formCita(){
+  const v=V();
+  open(`${top('Nueva cita')}<form id="fcita">
+  <label for="cm">Cliente con moto registrada (opcional)</label><select id="cm"><option value="">— Cliente nuevo —</option>${v.motos.map(m=>`<option value="${esc(m.id)}">${esc(m.placa)} – ${esc(m.cliente)}</option>`).join('')}</select>
+  <div class="g2"><div><label for="cc">Cliente</label><input id="cc" required></div><div><label for="ct">WhatsApp</label><input id="ct" inputmode="tel"></div></div>
+  <label for="cs">Sector / dirección</label><input id="cs" required>
+  <div class="g2"><div><label for="cf">Fecha</label><input id="cf" type="date" value="${today()}" required></div><div><label for="ch">Hora</label><input id="ch" type="time" value="09:00" required></div></div>
+  <label for="cy">Trabajo</label><select id="cy">${TIPOS.map(x=>`<option>${x}</option>`).join('')}</select>
+  <div style="margin-top:18px"><button class="big">GUARDAR CITA</button></div></form>`);
+  $('#cm').onchange=()=>{const m=motoBy($('#cm').value);if(m){$('#cc').value=m.cliente;$('#ct').value=m.tel;$('#cs').value=m.sector}};
+  $('#fcita').onsubmit=e=>{e.preventDefault();
+    const mid=$('#cm').value;if(mid&&isDemo()){const dm=DEMO.motos.find(m=>m.id===mid);if(dm)save('motos',{...dm})}
+    save('citas',{motoId:mid,cliente:$('#cc').value.trim(),tel:$('#ct').value.trim(),sector:$('#cs').value.trim(),fecha:$('#cf').value,hora:$('#ch').value,tipo:$('#cy').value,hecho:false});
+    close();toast('Cita guardada');location.hash='agenda';};
+}
+
+/* ---------- carnet + QR ---------- */
+function qrCanvas(text,size){
+  if(typeof QRCode==='undefined')return null;
+  const d=document.createElement('div');
+  try{new QRCode(d,{text,width:size,height:size,colorDark:'#000',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M})}catch(e){return null}
+  return d.querySelector('canvas');
+}
+const qrText=m=>wa(HN,`Hola Hernán, quiero agendar servicio para mi moto ${m.modelo} placa ${m.placa}.`);
+function carnet(id,nuevo){
+  const m=motoBy(id);if(!m)return;
+  const ss=servDe(id),e=estadoProx(m),n=ss.length,cada=Math.max(2,+cfg.cada||5);
+  const fill=n%cada===0&&n>0?cada:n%cada;
+  open(`${top(nuevo?'¡Servicio guardado!':'Carnet de la moto')}
+  ${nuevo?`<a class="big" style="display:block;text-align:center;text-decoration:none;background:#128c4a;margin-bottom:14px" target="_blank" rel="noopener" href="${esc(wa(m.tel,msgResumen(m,nuevo)))}">ENVIAR RESUMEN POR WHATSAPP</a>`:''}
+  <div class="cn"><div class="a"><div><span class="pl">${esc(m.placa)}</span><b style="display:block;margin-top:8px;font-size:18px">${esc(m.modelo)}</b><small>${esc(m.cliente)} · ${esc(m.sector||'')}</small></div><div class="qr" id="qrbox"></div></div>
+  <div class="nx"><span>Próximo cambio de aceite</span><b>${e?`${esc(e.u.proxKm)} km · ${fmtD(e.u.proxFecha)}`:'—'}</b></div>
+  <div class="st">${Array.from({length:cada},(_,i)=>`<span class="dot ${i<fill?'f':''}">${i<fill?'✓':''}</span>`).join('')}<small style="color:#bbb;flex-basis:100%">${fill===cada?`🎉 ¡Ganó ${esc(cfg.premio)}!`:`${cada-fill} servicio${cada-fill>1?'s':''} más y gana ${esc(cfg.premio)}`}</small></div></div>
+  <div class="acts" style="margin:14px 0"><button class="btn r" data-img="carnet" data-id="${esc(id)}">Imagen del carnet</button><button class="btn" data-img="sticker" data-id="${esc(id)}">Sticker QR para la moto</button><button class="btn" data-act="nuevoPara" data-id="${esc(id)}">+ Servicio</button></div>
+  <div class="sec"><h2>Historial</h2><span>${n} servicio${n===1?'':'s'}</span></div>
+  <div class="card hist">${ss.map(s=>`<div class="row"><div class="t"><b>${esc(s.tipos.join(', '))}</b><small>${fmtD(s.fecha)} · ${esc(s.km)} km${s.detalle?' · '+esc(s.detalle):''}</small></div><b>${money(s.cobro)}</b></div>`).join('')||'<div class="empty">Sin servicios.</div>'}</div>
+  ${!isDemo()?`<button class="btn" id="delMoto" data-id="${esc(id)}" style="color:var(--red)">Eliminar esta moto</button>`:''}
+  <p style="color:var(--mut);font-size:13px">El QR abre el WhatsApp de Hernán con la placa ya escrita, para que el cliente agende en un toque.</p>`);
+  const q=qrCanvas(qrText(m),192);if(q)$('#qrbox').appendChild(q);else $('#qrbox').style.display='none';
+}
+
+/* ---------- imágenes ---------- */
+async function fontsReady(){try{await Promise.all(['700 60px Oswald','600 30px Inter'].map(f=>document.fonts.load(f)))}catch(e){}}
+function band(x,w,h,y){x.fillStyle='#e11d2a';x.fillRect(0,y,w,h)}
+function brand(x,w,y,s=1){
+  x.textAlign='center';x.fillStyle='#fff';x.font=`700 ${78*s}px Oswald, Impact, sans-serif`;x.fillText('ZAMBRANO SERVICE',w/2,y);
+  x.fillStyle='#e11d2a';x.font=`700 ${48*s}px Oswald, Impact, sans-serif`;x.fillText('MOTORCYCLE',w/2,y+58*s);
+}
+async function imgCarnet(id){
+  await fontsReady();const m=motoBy(id),ss=servDe(id),e=estadoProx(m),n=ss.length,cada=Math.max(2,+cfg.cada||5),fill=n%cada===0&&n>0?cada:n%cada;
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#0b0b0b';x.fillRect(0,0,W,H);brand(x,W,120);
+  x.fillStyle='#fff';x.fillRect(80,230,W-160,4);
+  x.textAlign='left';x.font='600 30px Inter, sans-serif';x.fillStyle='#aaa';x.fillText('CARNET DE SERVICIO',80,300);
+  x.fillStyle='#fff';x.font='700 120px Oswald, Impact, sans-serif';x.fillText(m.placa,80,430);
+  x.font='600 40px Inter, sans-serif';x.fillText(m.modelo,80,500);x.fillStyle='#bbb';x.font='400 32px Inter, sans-serif';x.fillText(m.cliente,80,550);
+  const q=qrCanvas(qrText(m),300);if(q){x.fillStyle='#fff';x.fillRect(W-80-330,300,330,330);x.drawImage(q,W-80-315,315,300,300);x.fillStyle='#bbb';x.font='600 24px Inter, sans-serif';x.textAlign='center';x.fillText('Escanea para agendar',W-80-165,670)}
+  band(x,W,170,720);x.textAlign='left';x.fillStyle='#fff';x.font='600 32px Inter, sans-serif';x.fillText('PRÓXIMO CAMBIO DE ACEITE',80,780);
+  x.font='700 64px Oswald, Impact, sans-serif';x.fillText(e?`${e.u.proxKm} km  ·  ${fmtD(e.u.proxFecha)}`:'—',80,860);
+  x.font='600 30px Inter, sans-serif';x.fillStyle='#bbb';x.fillText('TARJETA DE FIDELIDAD',80,960);
+  for(let i=0;i<cada;i++){const cx=110+i*100,cy=1030;x.beginPath();x.arc(cx,cy,38,0,7);if(i<fill){x.fillStyle='#e11d2a';x.fill();x.fillStyle='#fff';x.font='700 40px Inter, sans-serif';x.textAlign='center';x.fillText('✓',cx,cy+14);x.textAlign='left'}else{x.strokeStyle='#555';x.lineWidth=4;x.stroke()}}
+  x.fillStyle='#fff';x.font='400 30px Inter, sans-serif';x.fillText(fill===cada?`¡Ganó ${cfg.premio}!`:`${cada-fill} más y gana ${cfg.premio}`,80,1120);
+  x.fillStyle='#bbb';x.font='400 26px Inter, sans-serif';x.fillText(`${n} servicios registrados · último: ${ss[0]?fmtD(ss[0].fecha):'—'}`,80,1170);
+  band(x,W,110,H-110);x.textAlign='center';x.fillStyle='#fff';x.font='700 44px Oswald, Impact, sans-serif';x.fillText(`SERVICIO A DOMICILIO  ·  ${HN}`,W/2,H-40);
+  return c;
+}
+async function imgSticker(id){
+  await fontsReady();const m=motoBy(id),W=700,c=document.createElement('canvas');c.width=W;c.height=W+180;const x=c.getContext('2d');
+  x.fillStyle='#e11d2a';x.fillRect(0,0,W,W+180);x.fillStyle='#fff';x.fillRect(24,24,W-48,W+132);
+  x.fillStyle='#0b0b0b';x.fillRect(24,24,W-48,120);x.textAlign='center';x.fillStyle='#fff';x.font='700 54px Oswald, Impact, sans-serif';x.fillText('ZAMBRANO SERVICE',W/2,105);
+  const q=qrCanvas(qrText(m),460);if(q)x.drawImage(q,(W-460)/2,175,460,460);
+  x.fillStyle='#0b0b0b';x.font='700 50px Oswald, Impact, sans-serif';x.fillText('ESCANEA Y AGENDA',W/2,700);
+  x.font='600 34px Inter, sans-serif';x.fillText(`${m.placa} · ${HN}`,W/2,760);
+  return c;
+}
+function loadImg(file){return new Promise(r=>{if(!file)return r(null);const u=URL.createObjectURL(file),i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u})}
+function cover(x,img,X,Y,w,h){const s=Math.max(w/img.width,h/img.height),sw=w/s,sh=h/s;x.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,X,Y,w,h)}
+async function imgEstado(){
+  const a=await loadImg($('#fa').files[0]),b=await loadImg($('#fb').files[0]);
+  if(!a&&!b){toast('Sube al menos una foto');return null}
+  await fontsReady();const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#0b0b0b';x.fillRect(0,0,W,H);brand(x,W,130);
+  x.fillStyle='#fff';x.font='700 64px Oswald, Impact, sans-serif';x.fillText($('#ft').value.toUpperCase(),W/2,300);
+  const pics=[[a,'ANTES'],[b,'DESPUÉS']].filter(p=>p[0]);const top0=350,avail=1340,gap=20,h=(avail-gap*(pics.length-1))/pics.length;
+  pics.forEach(([img,l],i)=>{const y=top0+i*(h+gap);cover(x,img,40,y,W-80,h);x.fillStyle=i&&pics.length>1?'#e11d2a':'#0b0b0b';x.fillRect(40,y,260,80);x.fillStyle='#fff';x.font='700 48px Oswald, Impact, sans-serif';x.textAlign='center';x.fillText(l,170,y+60)});
+  band(x,W,190,H-190);x.textAlign='center';x.fillStyle='#fff';x.font='700 56px Oswald, Impact, sans-serif';x.fillText('SERVICIO A DOMICILIO',W/2,H-115);x.font='600 46px Inter, sans-serif';x.fillText(`Agenda: ${HN}`,W/2,H-50);
+  return c;
+}
+function deliver(c,name){
+  const url=c.toDataURL('image/png');
+  open(`${top('Imagen lista')}<img src="${url}" alt="Imagen generada" style="width:100%;border-radius:12px;display:block">
+  <div class="acts" style="margin-top:12px">${dl?'<button class="btn r" id="dlBtn">Descargar</button>':''}</div>
+  <p style="color:var(--mut);font-size:14px">En el celular también puedes mantener presionada la imagen para guardarla o compartirla.</p>`);
+  if(dl)$('#dlBtn').onclick=()=>c.toBlob(async b=>{try{await dl.save({filename:name,data:b});toast('Imagen guardada')}catch(e){toast('No se descargó; mantén presionada la imagen')}},'image/png');
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-act],[data-carnet],[data-hecho],[data-img],[data-copy],[data-delg],#delMoto,#mkEstado,#clearDemo');if(!t)return;
+  if(t.id==='clearDemo'){touched=true;persistLocal();render();toast('Listo, empieza a registrar');return}
+  if(t.dataset.act==='nuevo')return formServicio();
+  if(t.dataset.act==='nuevoPara')return formServicio({motoId:t.dataset.id});
+  if(t.dataset.act==='cita')return formCita();
+  if(t.dataset.carnet)return carnet(t.dataset.carnet);
+  if(t.dataset.hecho){const c=V().citas.find(x=>x.id===t.dataset.hecho);if(c)formServicio({motoId:c.motoId,cliente:c.cliente,tel:c.tel,sector:c.sector,tipo:c.tipo,citaId:c.id});return}
+  if(t.dataset.img){const c=t.dataset.img==='carnet'?await imgCarnet(t.dataset.id):await imgSticker(t.dataset.id);const m=motoBy(t.dataset.id);deliver(c,`${t.dataset.img}-${m.placa}.png`);return}
+  if(t.dataset.copy){try{await navigator.clipboard.writeText(views._msgs[+t.dataset.copy][1]);toast('Copiado')}catch(err){toast('No se pudo copiar; selecciona el texto')}return}
+  if(t.dataset.delg){if(isDemo()){toast('Es un dato de ejemplo');return}del('gastos',t.dataset.delg);return}
+  if(t.id==='delMoto'){if(t.dataset.ok){const id=t.dataset.id;servDe(id).forEach(s=>del('servicios',s.id));del('motos',id);close();toast('Moto eliminada')}else{t.dataset.ok=1;t.textContent='Toca otra vez para confirmar'}return}
+  if(t.id==='mkEstado'){const c=await imgEstado();if(c)deliver(c,'estado-zambrano.png')}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='q'){views.q=e.target.value;const p=e.target.selectionStart;render();const q=$('#q');q.focus();q.setSelectionRange(p,p)}
+  if(e.target.id==='fc'||e.target.id==='fp'){cfg={cada:Math.max(2,+$('#fc').value||5),premio:$('#fp').value||'un premio'};clearTimeout(views.ct);views.ct=setTimeout(saveCfg,600)}
+});
+document.addEventListener('change',e=>{if(e.target.id==='mes'){views.mes=e.target.value;render()}});
+document.addEventListener('submit',e=>{if(e.target.id==='fg'){e.preventDefault();save('gastos',{fecha:today(),concepto:$('#gc').value.trim(),monto:+$('#gm').value||0});toast('Gasto agregado')}});
+
+/* ---------- render ---------- */
+const VN=['hoy','motos','agenda','caja','marketing'];
+function cur(){const h=location.hash.slice(1);return VN.includes(h)?h:'hoy'}
+function render(){
+  const v=cur();$('#view').innerHTML=views[v]();
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  $('#demo').classList.toggle('on',isDemo());
+}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+render();
+
+/* ---------- base de datos ---------- */
+if(window.claude&&claude.use){
+  claude.use('db').then(d=>{if(!d)return;db=d;
+    COLS.forEach(c=>{try{db.collection(c).onSnapshot(snap=>{S[c]=snap.docs.map(x=>({...x.data(),id:x.id}));if(!(snap.metadata&&snap.metadata.fromCache)&&S[c].length)touched=true;if(!document.activeElement||!document.activeElement.closest('#view input'))render()},()=>{})}catch(e){}});
+    try{db.doc('config/main').onSnapshot(s=>{if(s.exists){cfg={...cfg,...s.data()};render()}},()=>{})}catch(e){}
+  }).catch(()=>{});
+  claude.use('downloads').then(d=>{dl=d}).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>

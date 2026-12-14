@@ -1,16 +1,16 @@
-# Zambrano Service – App del taller
+# Zambrano Service
 
-App web (un solo `index.html`) para Hernán Zambrano, mecánico de motos a domicilio.
+Sitio web + panel del equipo para Hernán Zambrano, mecánico de motos a domicilio.
 
-- **Hoy:** citas del día y recordatorios de cambio de aceite por WhatsApp.
-- **Motos:** carnet digital de cada moto con QR, sellos de fidelidad e historial.
-- **Agenda:** citas agrupadas por día y sector.
-- **Caja:** ingresos, repuestos, gastos y ganancia del mes.
-- **Marketing:** imágenes antes/después para estados, clientes dormidos, mensajes listos.
+## Estructura
+- `index.html` — página pública: portada cinemática, moto que se desarma por servicios, contadores,
+  antes/después, trabajos, sobre Hernán, consulta de carnet por placa y agendar por WhatsApp.
+- `admin/index.html` — panel del equipo: servicios, carnet con QR, agenda, caja y marketing.
 
-## Datos
-Fuera de claude.ai los datos se guardan en el navegador (localStorage) del celular donde se use.
-Para la versión final se puede conectar a Supabase y así no perder nada si cambia de celular.
+## Pendiente antes de entregar
+- Fotos reales, historia de Hernán, cifras y sectores (hoy son de ejemplo, marcados como tal).
+- Conectar a Supabase: login del equipo en `/admin`, carnet por placa y citas desde la web.
+  Sin eso, el panel guarda los datos solo en el navegador del celular.
 
 ## Publicar en Netlify
-Conectar este repo en Netlify → sin comando de build → carpeta de publicación: `/`.
+Conectar este repo → sin comando de build → carpeta de publicación: `/`.
