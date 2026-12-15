@@ -45,8 +45,9 @@ a{color:inherit}.wrap{max-width:1240px;margin:auto;padding:0 20px}
 <style>
 #inicio{height:230vh;position:relative}
 .stk{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse 60% 50% at 50% 60%,#3a0a0e 0%,#0a0a0a 70%)}
-.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
-.bigt{position:absolute;top:50%;left:0;white-space:nowrap;font-family:Oswald,sans-serif;font-weight:700;font-size:28vw;line-height:.8;color:transparent;-webkit-text-stroke:2px #ffffff12;transform:translateY(-50%);will-change:transform}
+.hbg{position:absolute;inset:0;will-change:transform,opacity}.hbg img{width:100%;height:100%;object-fit:cover;object-position:42% 60%;display:block}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,#0a0a0ae0 0%,#0a0a0a99 30%,#0a0a0a00 50%,#0a0a0a00 82%,#0a0a0a 100%)}
+.bigt{position:absolute;top:50%;left:0;white-space:nowrap;font-family:Oswald,sans-serif;font-weight:700;font-size:28vw;line-height:.8;color:transparent;-webkit-text-stroke:2px #ffffff10;top:62%!important;transform:translateY(-50%);will-change:transform}
 .moto{position:absolute;width:min(820px,110vw,95vh);left:50%;top:70%;transform:translate(-50%,-50%);will-change:transform,opacity;filter:drop-shadow(0 30px 60px #e11d2a33)}
 .spd{position:absolute;left:0;right:0;top:70%;height:2px;background:linear-gradient(90deg,transparent,#e11d2a,transparent);animation:spd 1.4s linear infinite;opacity:.6}
 .spd:nth-of-type(2){top:76%;animation-delay:.5s;opacity:.35}
@@ -66,10 +67,9 @@ a{color:inherit}.wrap{max-width:1240px;margin:auto;padding:0 20px}
 </style>
 <section id="inicio">
 <div class="stk">
-<div class="grid"></div>
+<div class="hbg" id="hbg"><img src="img/portada.jpg" alt="Moto en un taller iluminado de rojo, de noche"></div><div class="shade"></div>
 <div class="bigt" id="bigt">ZAMBRANO · MOTORCYCLE · ZAMBRANO ·</div>
-<div class="spd"></div><div class="spd"></div>
-<svg class="moto" id="moto" viewBox="0 0 800 480" aria-label="Ilustración de una moto">
+<svg class="moto" id="moto" style="display:none" viewBox="0 0 800 480" aria-label="Ilustración de una moto">
 <g data-p="rw"><circle cx="190" cy="350" r="92" fill="none" stroke="#262626" stroke-width="28"/><circle cx="190" cy="350" r="106" fill="none" stroke="#3a3a3a" stroke-width="2"/><circle cx="190" cy="350" r="74" fill="none" stroke="#e11d2a" stroke-width="4"/><g class="spin"><path d="M190 278v144M118 350h144M139 299l102 102M139 401l102-102" stroke="#8a9097" stroke-width="3"/></g><circle cx="190" cy="350" r="14" fill="#c9ced4"/></g>
 <g data-p="fw"><circle cx="620" cy="350" r="92" fill="none" stroke="#262626" stroke-width="28"/><circle cx="620" cy="350" r="106" fill="none" stroke="#3a3a3a" stroke-width="2"/><circle cx="620" cy="350" r="74" fill="none" stroke="#e11d2a" stroke-width="4"/><g class="spin"><path d="M620 278v144M548 350h144M569 299l102 102M569 401l102-102" stroke="#8a9097" stroke-width="3"/></g><circle cx="620" cy="350" r="14" fill="#c9ced4"/></g>
 <g data-p="chain"><path d="M190 322L375 290A22 22 0 0 1 375 334L190 378A28 28 0 0 1 190 322Z" fill="none" stroke="#9aa1a9" stroke-width="5" stroke-dasharray="7 3"/><circle cx="190" cy="350" r="30" fill="none" stroke="#c9ced4" stroke-width="5" stroke-dasharray="4 3"/><circle cx="375" cy="312" r="20" fill="none" stroke="#c9ced4" stroke-width="5" stroke-dasharray="4 3"/></g>
@@ -160,8 +160,8 @@ a{color:inherit}.wrap{max-width:1240px;margin:auto;padding:0 20px}
 </div></section>
 
 <style>
-.ba{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;max-height:70vh;margin:40px auto 0;background:#111;touch-action:pan-y}
-.ba svg{position:absolute;inset:0;width:100%;height:100%}
+.ba{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:2/1;margin:40px auto 0;background:#111;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ba .top{clip-path:inset(0 0 0 var(--x,50%))}
 .ba .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;background:#fff;transform:translateX(-2px);pointer-events:none}
 .ba .bar::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:22px;font-weight:700}
@@ -172,19 +172,18 @@ a{color:inherit}.wrap{max-width:1240px;margin:auto;padding:0 20px}
 <h2 class="rv">Antes y después</h2>
 <p class="rv" style="color:#cfcfcf;max-width:640px">Arrastra la barra para ver la diferencia. Así queda un kit de arrastre después del servicio.</p>
 <div class="ba rv" id="ba">
-<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><rect width="800" height="450" fill="#2a2018"/><g id="kitA"></g></svg>
-<svg class="top" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><rect width="800" height="450" fill="#1a1d21"/><g id="kitB"></g></svg>
-<span class="l" style="left:16px">ANTES</span><span class="l" style="right:16px;background:var(--red)">DESPUÉS</span>
+<img src="img/antes.jpg" alt="Kit de arrastre oxidado, antes del servicio">
+<img class="top" src="img/despues.jpg" alt="Kit de arrastre limpio y nuevo, después del servicio">
 <div class="bar"></div><input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después" id="bar">
 </div>
-<p class="ej">Ilustración de muestra; aquí irán fotos reales de los trabajos.</p>
+<p class="ej">Foto de muestra; aquí irán fotos reales de los trabajos.</p>
 </div></section>
 
 <style>
 .gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;margin-top:30px;scrollbar-width:thin}
 .gal article{flex:0 0 min(340px,82vw);scroll-snap-align:start;border-radius:18px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
 .gal .im{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
-.gal .im svg{width:56%;height:auto}
+.gal .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}.gal article:hover .im img{transform:scale(1.06)}
 .gal .tx{padding:16px 18px}.gal h3{font-size:22px}.gal p{margin:4px 0 0;color:var(--mut);font-size:15px}
 .gn{display:flex;gap:10px;margin-left:auto}.gn button{width:48px;height:48px;border-radius:50%;border:1px solid #444;background:transparent;color:#fff;font-size:20px;cursor:pointer}
 </style>
@@ -196,20 +195,20 @@ a{color:inherit}.wrap{max-width:1240px;margin:auto;padding:0 20px}
 
 <style>
 .hn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:50px;align-items:center}
-.hn .pic{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#3a0a0e,#0a0a0a 70%);border:3px solid var(--red);display:grid;place-items:center;position:relative;overflow:hidden}
-.hn .pic svg{width:70%;will-change:transform}
+.hn .pic{aspect-ratio:3/4;border-radius:24px;border:3px solid var(--red);overflow:hidden;box-shadow:18px 18px 0 #e11d2a33}
+.hn .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .hn blockquote{margin:20px 0;font-family:Oswald,sans-serif;font-size:clamp(24px,3vw,34px);line-height:1.2;border-left:5px solid var(--red);padding-left:18px}
 .vals{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}.vals li{border:1px solid #444;border-radius:99px;padding:8px 16px;font-weight:600;font-size:15px}
 @media(max-width:820px){.hn{grid-template-columns:minmax(0,1fr)}.hn .pic{max-width:340px;margin:auto;width:100%}}
 </style>
 <section class="band metal" id="hernan"><div class="wrap hn">
-<div class="pic rv"><svg viewBox="0 0 200 200" data-par="0.12"><path d="M40 120Q40 50 105 45Q165 45 170 110L170 140Q120 150 60 150Q40 145 40 120Z" fill="#1c1c1c" stroke="#8a9097" stroke-width="4"/><path d="M95 80Q140 75 165 105L165 125Q130 120 95 122Q85 100 95 80Z" fill="#e11d2a" opacity=".85"/><path d="M60 70Q90 52 130 56" fill="none" stroke="#e11d2a" stroke-width="7" stroke-linecap="round"/><path d="M45 160l110-110M45 50l110 110" stroke="#c9ced4" stroke-width="9" stroke-linecap="round" opacity=".55"/></svg></div>
+<div class="pic rv"><img src="img/hernan.jpg" alt="Hernán Zambrano junto a una moto" loading="lazy"></div>
 <div class="rv">
 <h2>Hola, soy Hernán</h2>
 <blockquote>Trato cada moto como si fuera la mía, y te explico todo lo que le hago.</blockquote>
 <p style="color:#cfcfcf">Soy mecánico de motos y trabajo a domicilio para que no pierdas tu día en un taller. Llevo mis herramientas y repuestos, reviso tu moto frente a ti y te dejo todo anotado en tu carnet digital.</p>
 <ul class="vals"><li>Puntual</li><li>Precio claro antes de empezar</li><li>Repuestos de calidad</li><li>Te aviso el próximo cambio</li></ul>
-<p class="ej">Texto de ejemplo; se cambia por la historia real de Hernán y una foto suya.</p>
+<p class="ej">Texto y foto de ejemplo; se cambian por la historia real de Hernán y una foto suya.</p>
 </div>
 </div></section>
 
@@ -306,7 +305,6 @@ function kit(rust){
  if(rust){for(let i=0;i<40;i++){const a=i*2.4,r=60+((i*37)%100);s+=`<circle cx="${Math.cos(a)*r}" cy="${Math.sin(a)*r}" r="${3+i%6}" fill="#3a2414" opacity=".7"/>`}}
  else s+=`<path d="M-100 -100 A140 140 0 0 1 60 -135" fill="none" stroke="${t}" stroke-width="6" stroke-linecap="round" opacity=".8"/>`;
  return s+'</g>';}
-$('#kitA').innerHTML=kit(true);$('#kitB').innerHTML=kit(false);
 $('#bar').addEventListener('input',e=>$('#ba').style.setProperty('--x',e.target.value+'%'));
 
 /* galería */
@@ -315,8 +313,8 @@ const ICO={aceite:'<path d="M20 30h40l10-10h14v14l-10 6v24H20z" fill="#e11d2a"/>
  carb:'<rect x="20" y="30" width="60" height="44" rx="8" fill="#c9ced4"/><circle cx="20" cy="52" r="12" fill="#e11d2a"/><path d="M40 30V16h20v14" fill="none" stroke="#c9ced4" stroke-width="6"/>',
  freno:'<circle cx="50" cy="50" r="36" fill="none" stroke="#c9ced4" stroke-width="12" stroke-dasharray="4 6"/><rect x="66" y="20" width="18" height="30" rx="5" fill="#e11d2a"/>',
  motor:'<rect x="18" y="38" width="64" height="40" rx="8" fill="#8a9097"/><rect x="36" y="16" width="30" height="26" rx="4" fill="#c9ced4"/><path d="M36 24h30M36 32h30" stroke="#555" stroke-width="3"/>'};
-const GAL=[['Kit de arrastre completo','Suzuki GN 125 · Durán centro','cadena','#3a0a0e'],['Limpieza de carburador','Honda CB 190R · El Recreo','carb','#1d2228'],['Cambio de aceite','Yamaha FZ 2.0 · Panorama','aceite','#2a1a0a'],['ABC de frenos','Bajaj Pulsar 180 · Abel Gilbert','freno','#1a1a1a'],['Mantenimiento general','Shineray XY 200 · Samborondón','motor','#2a070b']];
-$('#gal').innerHTML=GAL.map(g=>`<article><div class="im" style="background:radial-gradient(circle,${g[3]},#0a0a0a)"><svg viewBox="0 0 100 100">${ICO[g[2]]}</svg></div><div class="tx"><h3>${g[0]}</h3><p>${g[1]}</p></div></article>`).join('');
+const GAL=[['Kit de arrastre completo','Suzuki GN 125 · Durán centro','cadena'],['Limpieza de carburador','Honda CB 190R · El Recreo','carburador'],['Cambio de aceite','Yamaha FZ 2.0 · Panorama','aceite'],['ABC de frenos','Bajaj Pulsar 180 · Abel Gilbert','frenos'],['Mantenimiento general','Shineray XY 200 · Samborondón','motor']];
+$('#gal').innerHTML=GAL.map(g=>`<article><div class="im"><img src="img/trabajo-${g[2]}.jpg" alt="${g[0]}" loading="lazy"></div><div class="tx"><h3>${g[0]}</h3><p>${g[1]}</p></div></article>`).join('');
 const gs=d=>{const g=$('#gal');g.scrollBy({left:d*(g.firstElementChild.offsetWidth+18),behavior:'smooth'})};
 $('#gp').onclick=()=>gs(-1);$('#gx').onclick=()=>gs(1);
 $('#gal').addEventListener('keydown',e=>{if(e.key==='ArrowRight')gs(1);if(e.key==='ArrowLeft')gs(-1)});
@@ -350,8 +348,8 @@ function frame(){tk=false;
  nav.classList.toggle('s',scrollY>40);
  const p=prog(hero);
  if(!RM){
-  $('#moto').style.transform=`translate(-50%,-50%) scale(${1+p*1.8})`;
-  $('#moto').style.opacity=cl(1-p*1.5);
+  $('#hbg').style.transform=`scale(${1.05+p*.7})`;
+  $('#hbg').style.opacity=cl(1-p*1.25);
   $('#copy').style.transform=`translateY(${-p*160}px)`;$('#copy').style.opacity=cl(1-p*2.4);
   $('#bigt').style.transform=`translate(${-p*40}%,-50%)`;
   const q=cl((p-.4)/.25);$('#phr').style.opacity=q*cl((1-p)/.12+0.0001);$('#phr').style.transform=`scale(${.9+q*.1})`;
