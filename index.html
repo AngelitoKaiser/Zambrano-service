@@ -69,20 +69,7 @@ a{color:inherit}.wrap{max-width:1240px;margin:auto;padding:0 20px}
 <div class="stk">
 <div class="hbg" id="hbg"><img src="img/portada.jpg" alt="Moto en un taller iluminado de rojo, de noche"></div><div class="shade"></div>
 <div class="bigt" id="bigt">ZAMBRANO · MOTORCYCLE · ZAMBRANO ·</div>
-<svg class="moto" id="moto" style="display:none" viewBox="0 0 800 480" aria-label="Ilustración de una moto">
-<g data-p="rw"><circle cx="190" cy="350" r="92" fill="none" stroke="#262626" stroke-width="28"/><circle cx="190" cy="350" r="106" fill="none" stroke="#3a3a3a" stroke-width="2"/><circle cx="190" cy="350" r="74" fill="none" stroke="#e11d2a" stroke-width="4"/><g class="spin"><path d="M190 278v144M118 350h144M139 299l102 102M139 401l102-102" stroke="#8a9097" stroke-width="3"/></g><circle cx="190" cy="350" r="14" fill="#c9ced4"/></g>
-<g data-p="fw"><circle cx="620" cy="350" r="92" fill="none" stroke="#262626" stroke-width="28"/><circle cx="620" cy="350" r="106" fill="none" stroke="#3a3a3a" stroke-width="2"/><circle cx="620" cy="350" r="74" fill="none" stroke="#e11d2a" stroke-width="4"/><g class="spin"><path d="M620 278v144M548 350h144M569 299l102 102M569 401l102-102" stroke="#8a9097" stroke-width="3"/></g><circle cx="620" cy="350" r="14" fill="#c9ced4"/></g>
-<g data-p="chain"><path d="M190 322L375 290A22 22 0 0 1 375 334L190 378A28 28 0 0 1 190 322Z" fill="none" stroke="#9aa1a9" stroke-width="5" stroke-dasharray="7 3"/><circle cx="190" cy="350" r="30" fill="none" stroke="#c9ced4" stroke-width="5" stroke-dasharray="4 3"/><circle cx="375" cy="312" r="20" fill="none" stroke="#c9ced4" stroke-width="5" stroke-dasharray="4 3"/></g>
-<g data-p="exh"><path d="M430 322Q405 352 330 352L160 312" fill="none" stroke="#c9ced4" stroke-width="14" stroke-linecap="round"/><path d="M150 300l70 18" stroke="#8a9097" stroke-width="26" stroke-linecap="round"/></g>
-<g data-p="frame"><path d="M548 140L420 178L335 300L190 350M548 140L478 292L335 300" fill="none" stroke="#e11d2a" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/></g>
-<g data-p="eng"><rect x="350" y="232" width="130" height="92" rx="16" fill="#3b3f44" stroke="#8a9097" stroke-width="3"/><rect x="398" y="186" width="70" height="56" rx="8" fill="#4a4f55" stroke="#8a9097" stroke-width="3"/><path d="M398 198h70M398 210h70M398 222h70" stroke="#8a9097" stroke-width="3"/><circle cx="440" cy="288" r="22" fill="#2b2e32" stroke="#c9ced4" stroke-width="3"/></g>
-<g data-p="carb"><rect x="342" y="196" width="46" height="32" rx="7" fill="#b9bec4"/><circle cx="330" cy="212" r="13" fill="#8a9097"/><path d="M356 196v-10h18v10" fill="none" stroke="#b9bec4" stroke-width="4"/></g>
-<g data-p="fork"><path d="M538 138L612 350M556 134L630 346" stroke="#c9ced4" stroke-width="10" stroke-linecap="round"/><path d="M508 108L582 96" stroke="#ddd" stroke-width="8" stroke-linecap="round"/><path d="M560 300Q620 230 690 290" fill="none" stroke="#e11d2a" stroke-width="8" stroke-linecap="round"/><circle cx="586" cy="162" r="19" fill="#f5f5f5" stroke="#8a9097" stroke-width="4"/></g>
-<g data-p="disc"><circle cx="620" cy="350" r="42" fill="none" stroke="#9aa1a9" stroke-width="9" stroke-dasharray="3 5"/><rect x="640" y="296" width="22" height="34" rx="6" fill="#e11d2a"/></g>
-<g data-p="seat"><path d="M248 192Q300 168 412 176L406 198Q320 202 254 208Z" fill="#1c1c1c" stroke="#444" stroke-width="3"/></g>
-<g data-p="tail"><path d="M200 206L258 188L262 212Z" fill="#e11d2a"/><path d="M110 300Q130 230 210 222" fill="none" stroke="#e11d2a" stroke-width="7" stroke-linecap="round"/></g>
-<g data-p="tank"><path d="M404 178Q420 128 482 126Q548 126 548 160Q522 194 470 198Z" fill="#e11d2a"/><path d="M430 160Q470 140 530 150" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
-</svg>
+
 <div class="copy" id="copy">
 <h1>Tu moto como nueva,<br><span>sin salir de casa</span></h1>
 <p>Mecánica de motos a domicilio: mantenimiento general, ABC, cambio de aceite, kit de arrastre y limpieza de carburador.</p>
@@ -102,25 +89,27 @@ a{color:inherit}.wrap{max-width:1240px;margin:auto;padding:0 20px}
 
 <style>
 #servicios{height:520vh;position:relative}
-#servicios .stk{background:#0d0d0d;place-items:stretch}
-.dsp{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:20px;max-width:1240px;margin:auto;padding:84px 20px 30px;height:100%;width:100%}
-.dsp h2{grid-column:1/-1;align-self:end}
+#servicios .stk{background:#0a0a0a;place-items:stretch}
+.dsp{display:flex;flex-direction:column;gap:14px;max-width:1240px;margin:auto;padding:84px 20px 24px;height:100%;width:100%}
 .dsp h2 small{display:block;font-family:Inter,sans-serif;font-size:16px;text-transform:none;color:var(--mut);font-weight:400;margin-top:6px}
-#exp{width:100%;max-height:62vh}
-#exp [data-p]{transition:opacity .4s,filter .4s}
-#exp .dim{opacity:.18}#exp .hot{filter:drop-shadow(0 0 14px #e11d2a)}
-.svc{background:var(--bg2);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:16px;padding:24px;min-height:300px}
-.svc .n{color:var(--red);font-weight:700;font-size:14px}
-.svc h3{font-size:clamp(30px,4vw,44px);margin:6px 0 10px}
-.svc ul{margin:12px 0 0;padding-left:20px;color:#ddd}
-.svc p{margin:0;color:#cfcfcf}
-.dots{display:flex;gap:8px;margin-top:16px}.dots i{height:6px;flex:1;background:var(--line);border-radius:3px;transition:background .3s}.dots i.on{background:var(--red)}
-@media(max-width:820px){.dsp{grid-template-columns:minmax(0,1fr);align-content:start;gap:8px;padding-top:80px}#exp{max-height:38vh}.svc{min-height:0;padding:18px}.svc h3{font-size:30px}.svc ul{font-size:15px}}
+.stage{position:relative;flex:1 1 auto;min-height:200px;max-height:56vh;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:opacity,transform}
+#spot{position:absolute;inset:0;pointer-events:none;transition:opacity .5s}
+.pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--red);border:3px solid #fff;opacity:0;transform:scale(.4);transition:opacity .4s,transform .4s;pointer-events:none}
+.pin.on{opacity:1;transform:scale(1)}.pin.on::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:3px solid var(--red);animation:pulse 1.4s infinite}
+@keyframes pulse{from{transform:scale(.5);opacity:1}to{transform:scale(1.6);opacity:0}}
+.svc{background:var(--bg2);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:16px;padding:18px 22px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6px 28px;flex:none}
+.svc .n{color:var(--red);font-weight:700;font-size:14px;grid-column:1/-1}
+.svc h3{font-size:clamp(28px,3.4vw,40px)}
+.svc p{margin:4px 0 0;color:#cfcfcf}
+.svc ul{margin:0;padding-left:20px;color:#ddd;grid-row:2/4;grid-column:2;align-self:center}
+.dots{display:flex;gap:8px;margin-top:10px;grid-column:1/-1}.dots i{height:6px;flex:1;background:var(--line);border-radius:3px;transition:background .3s}.dots i.on{background:var(--red)}
+@media(max-width:820px){.dsp{gap:10px;padding-top:78px}.dsp h2{font-size:34px}.stage{flex:0 0 auto;aspect-ratio:4/3;max-height:40vh}.svc{grid-template-columns:minmax(0,1fr);padding:14px 16px}.svc ul{grid-column:1;grid-row:auto;font-size:15px}.svc h3{font-size:28px}.svc p{font-size:15px}}
 </style>
 <section id="servicios">
 <div class="stk"><div class="dsp">
-<h2>Servicios, pieza por pieza<small>Desliza y mira cómo desarmamos la moto.</small></h2>
-<svg id="exp" viewBox="-200 -90 1200 660" aria-label="Moto desarmada por piezas"></svg>
+<h2>Servicios, pieza por pieza<small>Desliza y mira cómo se desarma la moto.</small></h2>
+<div class="stage" id="stage"><img id="imA" src="img/portada.jpg" alt="Moto entera"><img id="imB" src="img/desarmada.jpg" alt="La misma moto desarmada pieza por pieza" style="opacity:0"><div id="spot"></div><div id="pins"></div></div>
 <div class="svc" id="svc" aria-live="polite"><span class="n" id="sn"></span><h3 id="st"></h3><p id="sd"></p><ul id="sl"></ul><div class="dots" id="dots"></div></div>
 </div></div>
 </section>
@@ -278,33 +267,33 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const prog=el=>{const r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
 
-/* despiece: clonar la moto */
-const exp=$('#exp');exp.innerHTML=$('#moto').innerHTML;
-const V={rw:[-170,70],fw:[170,70],chain:[-40,170],exh:[-150,120],frame:[0,0],eng:[10,150],carb:[-200,-60],fork:[150,-90],disc:[260,0],seat:[-70,-130],tail:[-200,-80],tank:[60,-160]};
-const parts=[...exp.querySelectorAll('[data-p]')];
+/* despiece con fotos: puntos en coordenadas de la imagen (1634x608) */
+const IW=1634,IH=608;
 const SV=[
- {t:'Cambio de aceite',p:['eng'],d:'El aceite es la sangre del motor. Cambiarlo a tiempo evita desgaste y recalentamiento.',l:['Aceite de la viscosidad correcta','Revisión de filtro y tapón','Registro del km en tu carnet']},
- {t:'Kit de arrastre',p:['chain'],d:'Cadena, piñón y catalina trabajan juntos. Si uno se gasta, se lleva a los otros.',l:['Cambio de cadena, piñón y catalina','Tensión y alineación','Lubricación']},
- {t:'Limpieza de carburador',p:['carb'],d:'¿Se apaga, no arranca en frío o gasta mucho? Casi siempre es el carburador.',l:['Desarmado y limpieza completa','Revisión de chicleres y empaques','Calibración de mezcla y ralentí']},
- {t:'ABC de frenos y ajustes',p:['disc','fork'],d:'Ajuste, balanceo y calibración: lo básico para que tu moto frene y responda bien.',l:['Pastillas y zapatas','Regulación de cables y manubrio','Revisión de luces y suspensión']},
- {t:'Mantenimiento general',p:null,d:'Una revisión completa de punta a punta para que no te deje botado.',l:['Todo lo anterior en una visita','Bujía, filtro de aire y batería','Informe en tu carnet digital']}];
+ {t:'Cambio de aceite',p:[[790,385],[930,430]],d:'El aceite es la sangre del motor. Cambiarlo a tiempo evita desgaste y recalentamiento.',l:['Aceite de la viscosidad correcta','Revisión de filtro y tapón','Registro del km en tu carnet']},
+ {t:'Kit de arrastre',p:[[505,495],[655,462],[345,410]],d:'Cadena, piñón y catalina trabajan juntos. Si uno se gasta, se lleva a los otros.',l:['Cambio de cadena, piñón y catalina','Tensión y alineación','Lubricación']},
+ {t:'Limpieza de carburador',p:[[880,300]],d:'¿Se apaga, no arranca en frío o gasta mucho? Casi siempre es el carburador.',l:['Desarmado y limpieza completa','Revisión de chicleres y empaques','Calibración de mezcla y ralentí']},
+ {t:'ABC de frenos y ajustes',p:[[255,430],[1380,440],[1195,455]],d:'Ajuste, balanceo y calibración: lo básico para que tu moto frene y responda bien.',l:['Pastillas y zapatas','Regulación de cables y manubrio','Revisión de luces y suspensión']},
+ {t:'Mantenimiento general',p:[[790,385],[505,495],[880,300],[255,430],[1380,440],[1190,200]],d:'Una revisión completa de punta a punta para que no te deje botado.',l:['Todo lo anterior en una visita','Bujía, filtro de aire y batería','Informe en tu carnet digital']}];
 $('#dots').innerHTML=SV.map(()=>'<i></i>').join('');
-let cur=-1;
+let cur=-1,boom=0;
+const stage=$('#stage'),pinsEl=$('#pins');
+function place(){
+ const w=stage.clientWidth,hh=stage.clientHeight,k=Math.max(w/IW,hh/IH),ox=(w-IW*k)/2,oy=(hh-IH*k)/2;
+ const s=SV[cur]||SV[0],on=boom>.85;
+ pinsEl.innerHTML=s.p.map(p=>`<i class="pin${on?' on':''}" style="left:${ox+p[0]*k}px;top:${oy+p[1]*k}px"></i>`).join('');
+ const c=s.p[0],x=ox+c[0]*k,y=oy+c[1]*k,rr=Math.max(70,w*.09);
+ $('#spot').style.background=s.p.length>4?'radial-gradient(ellipse at center,transparent 40%,#0008)':`radial-gradient(circle at ${x}px ${y}px,transparent 0 ${rr}px,#000b ${rr*2.6}px)`;
+ $('#spot').style.opacity=on?1:0;
+}
+new ResizeObserver(place).observe(stage);
 function setSvc(i){if(i===cur)return;cur=i;const s=SV[i];
  $('#sn').textContent=`Servicio ${i+1} de ${SV.length}`;$('#st').textContent=s.t;$('#sd').textContent=s.d;$('#sl').innerHTML=s.l.map(x=>`<li>${esc(x)}</li>`).join('');
  [...$('#dots').children].forEach((d,k)=>d.classList.toggle('on',k<=i));
- parts.forEach(g=>{const on=!s.p||s.p.includes(g.dataset.p);g.classList.toggle('dim',!on);g.classList.toggle('hot',!!s.p&&on)});}
+ place();}
 setSvc(0);
 
 /* antes / después */
-function kit(rust){
- const c=rust?'#7a5534':'#d4d9de',d=rust?'#4a3220':'#8a9097',t=rust?'#5b3d24':'#eef1f4';
- let s=`<g transform="translate(400 225)"><circle r="150" fill="none" stroke="${c}" stroke-width="26" stroke-dasharray="14 10"/><circle r="110" fill="${d}"/><circle r="40" fill="${c}"/>`;
- for(let i=0;i<6;i++)s+=`<circle r="18" cx="${Math.cos(i*1.047)*75}" cy="${Math.sin(i*1.047)*75}" fill="${rust?'#2a2018':'#1a1d21'}"/>`;
- s+=`<path d="M-150 0 L-420 -60 M-150 0 L-420 60" stroke="${c}" stroke-width="22" stroke-dasharray="14 8"/>`;
- if(rust){for(let i=0;i<40;i++){const a=i*2.4,r=60+((i*37)%100);s+=`<circle cx="${Math.cos(a)*r}" cy="${Math.sin(a)*r}" r="${3+i%6}" fill="#3a2414" opacity=".7"/>`}}
- else s+=`<path d="M-100 -100 A140 140 0 0 1 60 -135" fill="none" stroke="${t}" stroke-width="6" stroke-linecap="round" opacity=".8"/>`;
- return s+'</g>';}
 $('#bar').addEventListener('input',e=>$('#ba').style.setProperty('--x',e.target.value+'%'));
 
 /* galería */
@@ -355,8 +344,10 @@ function frame(){tk=false;
   const q=cl((p-.4)/.25);$('#phr').style.opacity=q*cl((1-p)/.12+0.0001);$('#phr').style.transform=`scale(${.9+q*.1})`;
   $('#hint').style.opacity=cl(1-p*5);
  }else{$('#phr').style.opacity=p>.5?1:0;$('#copy').style.opacity=p>.5?0:1}
- const s=prog(svc),ex=RM?1:cl(s/.15);const e=ex*ex*(3-2*ex);
- parts.forEach(g=>{const v=V[g.dataset.p]||[0,0];g.setAttribute('transform',`translate(${v[0]*e} ${v[1]*e})`)});
+ const s=prog(svc),ex=RM?1:cl(s/.15),e=ex*ex*(3-2*ex);
+ $('#imB').style.opacity=e;$('#imA').style.opacity=1-e;
+ if(!RM){$('#imA').style.transform=`scale(${1+e*.05})`;$('#imB').style.transform=`scale(${1.05-e*.05})`}
+ const was=boom>.85;boom=e;if((boom>.85)!==was)place();
  setSvc(Math.min(SV.length-1,Math.floor(cl((s-.12)/.86)*SV.length)));
  par.forEach(el=>{const r=el.getBoundingClientRect();if(!RM)el.style.transform=`translateY(${(r.top+r.height/2-innerHeight/2)*+el.dataset.par}px) rotate(${(r.top-innerHeight/2)*-.02}deg)`});
 }
